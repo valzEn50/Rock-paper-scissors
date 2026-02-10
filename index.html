@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <style type="text/css">
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+        }
+        body{
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1rem;
+            padding: 20px;
+        }
+        .game-con{
+            width: 100%;
+            max-width: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            position: relative;
+            gap: 1.4rem;
+            padding: 30px 10px;
+            border-radius: 25px;
+            background-color: rgb(160, 198, 216);
+        }
+        .game-con .start-txt{
+            width: 100%;
+            font-size: 2.5rem;
+            font-weight: 900;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .game-con .start-txt .headTxt1,.headTxt2,.headTxt3,.headTxt4 {
+            position: absolute;
+            top: 0;
+            opacity: 0;
+        }
+
+        /* put new class */
+
+        .game-con .start-txt .result{
+          position: absolute;
+          top: 0;
+        }
+        .game-con .start-txt .result.headTxt1Ani{
+            animation: headTxtAni .8s ease-in-out forwards;
+        }
+        @keyframes headTxtAni {
+            0%{
+                scale: 0;
+                opacity: 0;
+            }
+            70%{
+                scale: 1.2;
+                opacity: .8;
+            }
+            100%{
+                scale: 1;
+                opacity: 1;
+            }
+        }
+       .game-con .start-txt .start-txt-head{
+            animation: play calc(1.5s / 4) ease-in;
+            opacity: 0;
+            animation-delay: calc((1.5s / 4) * var(--delay));
+        }
+        @keyframes play {
+            0%{
+                scale: 0;
+                opacity: 0;
+            }
+            60%{
+                scale: 0.6;
+                opacity: 1;
+            }
+            100%{
+                scale: 1;
+                opacity: 0;
+            }
+        } 
+        .game-con .playerCpuCon{
+            height: 100px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 80%;
+            padding-inline: 18px;
+        }
+        .game-con .playerCpuCon .playing{
+            animation: playing calc(1.5s / 4) ease-in-out 3;
+        }
+        @keyframes playing{
+            0%{
+              transform: translateY(0px);
+            }
+            40%{
+              transform: translateY(10px);
+            }
+            100%{
+              transform: translateY(0px);
+            }
+        }
+        .game-con .playerCpuCon .shoot{
+            animation: shoot 0.1s linear 4;
+        }
+        @keyframes shoot{
+          0%{
+            transform: translateY(0px);
+          }
+          25%{
+            transform: translateY(3px);
+          }
+          50%{
+            transform: translateY(-3px);
+          }
+          100%{
+            transform: translateY(0px);
+          }
+        }
+        
+        .game-con .playerBtnCon{
+            /* height: 50px; */
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px;
+        }
+        .game-con .playerBtnCon .playerBtn{
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: 3px solid rgb(98, 224, 125);
+            color: rgb(7, 77, 7);
+        }
+        .game-con .resetBtnCon{
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 10px;
+        }
+        .game-con .resetBtnCon .resetBtn{
+            border: none;
+            outline: none;
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 10px 25px;
+            border-radius: 15px;
+            border: 3px solid rgb(7, 77, 7);
+            color: rgb(7, 77, 7);
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-con">
+    <div class="start-txt">
+        <p class=" headTxt1"style="--delay: 0;">Rock</p>
+        <p class=" headTxt2"style="--delay: 1;">Paper</p>
+        <p class=" headTxt3"style="--delay: 2;">Scissors</p>
+        <p class=" headTxt4"style="--delay: 3;">SHOOT!!</p>
+        <p class=" result">Choose!</p>
+    </div>
+    <div class="playerCpuCon">
+        <p class="playerChoice">Player</p>
+        <p class="cpuChoice">CPU</p>
+    </div>
+    <div class="playerBtnCon">
+        <button class="playerBtn" id="rockBtn">Rock</button>
+        <button class="playerBtn" id="paperBtn">Paper</button>
+        <button class="playerBtn" id="scissorsBtn">Scissors</button>
+    </div>
+    <div class="resetBtnCon">
+        <button class="resetBtn">Reset</button>
+    </div>
+</div>
+    <script>
+        const result = document.querySelector('.result');
+        
+        const playerChoiceTxt = document.querySelector('.playerChoice');
+        const cpuChoiceTxt = document.querySelector('.cpuChoice');
+        
+        // const playTxt = document.querySelector('.headTxt1');
+        // const playTxt = document.querySelector('.headTxt1');
+        // const playTxt = document.querySelector('.headTxt1');
+
+
+        function play(playInput){
+          
+          playerChoiceTxt.textContent = 'Player';
+          cpuChoiceTxt.textContent = 'CPU';
+          
+          result.style.opacity = 0
+          
+            let playerChoice;
+            if(playInput === 0){
+                playerChoice = 'Rock';
+            }else if(playInput === 1){
+                playerChoice = 'Paper';
+            }else{
+                playerChoice = 'Scissors';
+            };
+
+            console.log(playerChoice)
+            
+            playerChoiceTxt.classList.add('playing')
+            cpuChoiceTxt.classList.add('playing')
+            
+            setTimeout(() => {
+                playerChoiceTxt.classList.remove('playing')
+                cpuChoiceTxt.classList.remove('playing')
+            }, (1500 / 4 * 3))
+            
+            setTimeout(() => {
+              playerChoiceTxt.classList.add('shoot')
+              cpuChoiceTxt.classList.add('shoot')
+              setTimeout(() => {
+                playerChoiceTxt.classList.remove('shoot')
+                cpuChoiceTxt.classList.remove('shoot')
+              }, 400)
+              playerChoiceTxt.textContent = playerChoice;
+              cpuChoiceTxt.textContent = cpuChoice;
+              
+            }, (1500 / 4 * 3))
+
+            let cpuArray = ['Rock', 'Paper', 'Scissors'];
+            const cpuRandom = Math.floor(Math.random() * 3);
+
+            let cpuChoice = cpuArray[cpuRandom]
+            console.log(cpuChoice)
+
+           setTimeout(() => {
+             if(playerChoice === cpuChoice){
+               
+                result.style.opacity = 1
+                result.textContent = 'Tie!'
+                result.classList.add('headTxt1Ani')
+                setTimeout(() => {
+                  result.classList.remove('headTxt1Ani')
+                }, 800)
+
+            }else if(playerChoice === 'Rock' && cpuChoice === 'Paper'){
+              
+                result.style.opacity = 1
+                result.textContent = 'You Lost';
+                result.classList.add('headTxt1Ani')
+                setTimeout(() => {
+                  result.classList.remove('headTxt1Ani')
+                }, 800)
+            }else if(playerChoice === 'Rock' && cpuChoice === 'Scissors'){
+              
+                result.style.opacity = 1
+                result.textContent = 'You won';
+                result.classList.add('headTxt1Ani')
+                setTimeout(() => {
+                  result.classList.remove('headTxt1Ani')
+                }, 800)
+            }else if(playerChoice === 'Paper' && cpuChoice === 'Rock'){
+                result.style.opacity = 1
+                result.textContent = 'You won';
+                result.classList.add('headTxt1Ani')
+                setTimeout(() => {
+                  result.classList.remove('headTxt1Ani')
+                }, 800)
+            }else if(playerChoice === 'Paper' && cpuChoice === 'Scissors'){
+                result.style.opacity = 1
+                result.textContent = 'You Lost';
+                result.classList.add('headTxt1Ani')
+                setTimeout(() => {
+                  result.classList.remove('headTxt1Ani')
+                }, 800)
+            }else if(playerChoice === 'Scissors' && cpuChoice === 'Rock'){
+                result.style.opacity = 1
+                result.textContent = 'You Lost';
+                result.classList.add('headTxt1Ani')
+                setTimeout(() => {
+                  result.classList.remove('headTxt1Ani')
+                }, 800)
+            }else if(playerChoice === 'Scissors' && cpuChoice === 'Paper'){
+                result.style.opacity = 1
+                result.textContent = 'You won';
+                result.classList.add('headTxt1Ani')
+                setTimeout(() => {
+                  result.classList.remove('headTxt1Ani')
+                }, 800)
+            }else{
+                result.style.opacity = 1
+                result.textContent = 'Tie!';
+                result.classList.add('headTxt1Ani')
+                setTimeout(() => {
+                  result.classList.remove('headTxt1Ani')
+                }, 800)
+            }
+           }, 1500);
+            
+            
+
+        }
+
+        
+        
+        const rockBtn = document.querySelector('#rockBtn');
+        const paperBtn = document.querySelector('#paperBtn');
+        const scissorsBtn = document.querySelector('#scissorsBtn');
+        const btnArray = [rockBtn, paperBtn, scissorsBtn]
+        
+        btnArray.forEach((element,index) => {
+          element.addEventListener('click', () => {
+            const headTxts = document.querySelectorAll('.headTxt1,.headTxt2,.headTxt3,.headTxt4');
+            
+            
+            headTxts.forEach(Txt => {
+              Txt.classList.add('start-txt-head')
+              setTimeout(() => {
+                Txt.classList.remove('start-txt-head')
+              }, 1500)
+              
+            })
+            play(index)
+          })
+        })
+        
+        
+        const resetBtn = document.querySelector('.resetBtn');
+        resetBtn.addEventListener('click', () => {
+          playerChoiceTxt.textContent = 'Player';
+          cpuChoiceTxt.textContent = 'CPU';
+          result.textContent = 'Choose!';
+          
+        })
+        
+        
+        
+
+    </script>
+</body>
+</html>
